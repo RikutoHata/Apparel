@@ -1,0 +1,39 @@
+#login_form{
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.login_title{
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.input_label{
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input{
+    width: 100%;
+    height: 5%;
+    border: solid 1px lightgray;
+}
+
+.submit_btn{
+    display: block;
+    margin: 30px auto 0;
+    width: 50%;
+    border: solid 1px white;
+    height: 7%;
+    font-weight: bold;
+}
+
+.regist_link{
+    position: absolute;
+    bottom: -2rem;
+    right: 0px;
+}
+
