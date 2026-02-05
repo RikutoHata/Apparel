@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,4 +26,14 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
 
 //ログイン画面
 Route::get('/login', [LoginController::class, 'login'])->name('login.form');
+//ログイン処理
+Route::post('/login', [LoginController::class, 'authenticator'])->name('login.authenticator');
+//ログアウト
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+//登録画面
+Route::get('/register', [RegisterController::class, 'register'])->name('register');
+
+//トップ画面(ユーザー画面)
+Route::post('/', [UserController::class, 'user'])->name('top');
 
