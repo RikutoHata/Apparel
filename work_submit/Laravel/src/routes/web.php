@@ -33,6 +33,8 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 //登録画面
 Route::get('/register', [RegisterController::class, 'register'])->name('register');
+//確認画面
+Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 
 //トップ画面(ユーザー画面)
 Route::post('/', [UserController::class, 'user'])->name('top');
