@@ -13,7 +13,7 @@
                 {{$errors->first('login_error')}}
              </div>
             @endif
-            <form method="post" action=>
+            <form method="post" action="{{route('register.complete')}}">
             @csrf
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
@@ -26,7 +26,7 @@
                 <div class="button_group">
                     <input class="submit_btn_complete" type="submit" value="登録">
                     <br>
-                    <button class="back_btn" type="button" onclick="location.href='{{ route('register') }}'">戻る</button>
+                    <button class="back_btn" type="button" onclick="location.href='{{ route('register.back') }}'">戻る</button>
                 </div>
             </form>
         </div> 

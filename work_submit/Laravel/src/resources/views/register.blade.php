@@ -17,7 +17,7 @@
             @csrf
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
-                <input class="text_input" name="email" style="margin-bottom: 40px;" id ="email" type="email" required maxlength="254" value="{{old('email')}}">
+                <input class="text_input" name="email" style="margin-bottom: 40px;" id ="email" type="email" required maxlength="254" value="{{old('email', session('form_data.email'))}}">
                 @error('email')
                 <div class="error" style="color:red; margin-bottom: 3px;">{{$message}}</div>
                 @enderror
