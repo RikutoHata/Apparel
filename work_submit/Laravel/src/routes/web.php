@@ -45,7 +45,7 @@ Route::post('/register/complete', [RegisterController::class, 'complete'])->name
 //メール認証
 //認証案内
 Route::get('/email/verify', function() {
-  return view('auth.verify-email');
+  return view('verify-email');
 })->middleware('auth')->name('verification.notice');
 //認証完了
 Route::get('/email/verify/{id}/{hash}', function(EmailVerificationRequest $request){

@@ -42,9 +42,10 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
+        Auth::login($user);
         $user->sendEmailVerificationNotification();
         $request->session()->forget('form_data');
 
-        return view('complete');
+        return redirect()-> route('verification.notice');
     }
 }
