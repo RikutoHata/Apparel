@@ -8,19 +8,30 @@
     <body>
         <div id="login_form">
             <p class="login_title">ログイン</p>
+            @if($errors->has('login_error'))
+             <div class="error" style="color:red; margin-bottom: 15px;">
+                {{$errors->first('login_error')}}
+             </div>
+            @endif
             <form method="post" action="">
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
                 <input class="text_input" style="margin-bottom: 40px;" id ="email" type="email" required >
+                @error('email')
+                <div class="error" style="color:red; margin-bottom: 10px;">{{$message}}</div>
+                @enderror
                 <br>
                 <label class="input_label" for="password">パスワード</label>
                 <br>
                 <input class="text_input" style="margin-bottom: 40px;" id ="password" type="password" required >
+                @error('password')
+                <div class="error" style="color:red; margin-bottom: 10px;">{{$message}}</div>
+                @enderror
                 <br>
                 <input class="submit_btn" type="submit" value="ログイン">
                 <br>
             </form>
-            <a class="regist_link" href="">新規登録はこちら</a>
+            <a class="regist_link" href="{{route('register')}}">新規登録はこちら</a>
         </div>
     </body>
 </html>
