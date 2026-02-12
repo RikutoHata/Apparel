@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Support\Facades\Auth;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -31,7 +33,7 @@ Route::get('/login', [LoginController::class, 'login'])->name('login.form');
 //ログイン処理
 Route::post('/login', [LoginController::class, 'authenticator'])->name('login.authenticator');
 //ログアウト
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
 //登録画面
 Route::get('/register', [RegisterController::class, 'register'])->name('register');
@@ -50,7 +52,8 @@ Route::get('/email/verify', function() {
 //認証完了
 Route::get('/email/verify/{id}/{hash}', function(EmailVerificationRequest $request){
   $request->fulfill();
-  return redirect('/')->with('verified', true);
+  Auth::logout();
+  return redirect()->route('login.form');
 })->middleware(['auth','signed'])->name('verification.verify');
 //再送
 Route::post('/email/verification-notification', function(){
@@ -60,7 +63,7 @@ Route::post('/email/verification-notification', function(){
 
 
 //トップ画面(ユーザー画面)
-Route::post('/', [AppareluserController::class, 'user']) ->middleware(['auth', 'verified'])->name('top');
+Route::get('/', [AppareluserController::class, 'user'])->name('apparel_top');
 
 
 

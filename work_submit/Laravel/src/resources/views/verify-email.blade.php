@@ -2,18 +2,19 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{asset('css/register.css')}}">
     <title>メール認証</title>
 </head>
 
 <body>
-    <h1>メールアドレスの確認</h1>
+    <h1 class="anounce_complete">メールアドレスの確認</h1>
 
-    <p>
+    <p class="anounce_complete">
         ご登録ありがとうございます。<br>
         ご登録のメールアドレスに確認メールを送信しました。
     </p>
 
-    <p>
+    <p class="anounce_complete">
         メール内のリンクをクリックして、登録を完了してください。
     </p>
 
@@ -30,12 +31,6 @@
         </button>
     </form>
 
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit">
-            ログアウト
-        </button>
-    </form>
 </body>
 
 </html>

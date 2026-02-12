@@ -13,17 +13,18 @@
                 {{$errors->first('login_error')}}
              </div>
             @endif
-            <form method="post" action="">
+            <form method="post" action="{{route('login.authenticator')}}">
+                @csrf
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
-                <input class="text_input" style="margin-bottom: 40px;" id ="email" type="email" required >
+                <input class="text_input" style="margin-bottom: 40px;" id ="email" type="email" name='email' required >
                 @error('email')
                 <div class="error" style="color:red; margin-bottom: 10px;">{{$message}}</div>
                 @enderror
                 <br>
                 <label class="input_label" for="password">パスワード</label>
                 <br>
-                <input class="text_input" style="margin-bottom: 40px;" id ="password" type="password" required >
+                <input class="text_input" style="margin-bottom: 40px;" id ="password" type="password" name='password' required >
                 @error('password')
                 <div class="error" style="color:red; margin-bottom: 10px;">{{$message}}</div>
                 @enderror

@@ -7,6 +7,7 @@
 
     <body>
         <div id="login_form">
+            @csrf
             <p class="login_title">登録が完了致しました!!</p>
             <p class=preregister>ご登録されたメールアドレスに認証メールをお送りいたしました。</p>
             <p class=preregister>メール内のリンクをクリックしてください！</p>
