@@ -17,3 +17,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
+
+function toggleFilter() {
+    const filter=document.getElementById('filterArea');
+    filter.classList.toggle('active');
+}

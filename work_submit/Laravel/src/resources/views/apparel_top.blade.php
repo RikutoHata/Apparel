@@ -60,16 +60,127 @@
 
     <div class="tab_content">
         <div id="products" class="content active">
-            <div class="filter_area">
-                <button class="filter_btn">フィルター</button>
+            <div class="filter_btn_area">
+                <button type="button" name="filter_btn" onclick="toggleFilter()">フィルター</button>
             </div>
-            商品一覧エリア
+
+            <div class="filter_area" id="filterArea">
+                <form method="get" action="">
+                    <div class="filter_group">
+                        <p>サイズ</p>
+                            @php
+                            $sizes=['S', 'M', 'L', 'XL'];
+                            @endphp
+
+                            @foreach($sizes as $size)
+                            <label>
+                                <input type="checkbox" name="sizes[]" value="{{$size}}" {{in_array($size, request('sizes', [])) ? 'checked' : ''}}>
+                                {{$size}}
+                            </label>
+                            @endforeach
+                    </div>
+
+                    <div class="filter_group">
+                        <p>カラー</p>
+                        @php
+                        $colors=[
+                        'red' => 'あか',
+                        'pink' => 'ピンク',
+                        'orange' => 'オレンジ',
+                        'yellow' => 'きいろ',
+                        'yellow-green' => 'きみどり',
+                        'green' => 'みどり',
+                        'light-blue' => '水色',
+                        'blue' => 'あお',
+                        'purple' => 'むらさき',
+                        'black' => 'くろ',
+                        'white' => 'しろ',
+                        ];
+                        @endphp
+
+                        @foreach($colors as $value => $label)
+                        <label>
+                            <input type="checkbox" name="colors[]" value="{{$value}}" {{in_array($value, request('colors', [])) ? 'checked' : ''}}>
+                            {{$label}}
+                        </label>
+                        @endforeach
+                    </div>
+
+                    <div class="filter_group">
+                        <p>価格帯</p>
+                        <select name="price_range">
+                            <option value="">指定なし</option>
+                            <option value="0-5000">~5000円</option>
+                            <option value="5000-10000">5000~10,000円</option>
+                            <option value="10001-999999">10,000円以上</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">絞り込み</button>
+                </form>
+            </div>
+
+            <div class="product_list">
+                @foreach($products as $product)
+                <div class="product_card">
+                    <div class="product_info">
+                        <p>{{$product->name}}</p>
+                        <p>{{$product->price}}円</p>
+                        <p>サイズ:{{$product->size}}</p>
+                        <p>カラー:{{$product->color}}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
         </div>
         <div id="favorites" class="content">
             お気に入りエリア
         </div>
         <div id="categories" class="content">
-            カテゴリーエリア
+            <div class="triple_div_parent">
+                <div class="triple_div_child">
+                    <a class="product_link" href="">
+                        <div class="apparel_product_upper">
+                            <div class="image_space"></div>
+                            <img src="" class="product_img">
+                            <div class="image_space"></div>
+                        </div>
+                        <div class="apparel_product_bottom">
+                            <div class="image_space"></div>
+                            <span>Woman</span>
+                            <div class="image_space"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="triple_div_child">
+                    <a class="product_link" href="">
+                        <div class="apparel_product_upper">
+                            <div class="image_space"></div>
+                            <img src="" class="product_img">
+                            <div class="image_space"></div>
+                        </div>
+                        <div class="apparel_product_bottom">
+                            <div class="image_space"></div>
+                            <span>Man</span>
+                            <div class="image_space"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="triple_div_child">
+                    <a class="product_link" href="">
+                        <div class="apparel_product_upper">
+                            <div class="image_space"></div>
+                            <img src="" class="product_img">
+                            <div class="image_space"></div>
+                        </div>
+                        <div class="apparel_product_bottom">
+                            <div class="image_space"></div>
+                            <span>Kids</span>
+                            <div class="image_space"></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
     <script src="{{ asset('js/top.js') }}"></script>
