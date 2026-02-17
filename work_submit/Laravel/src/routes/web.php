@@ -63,7 +63,7 @@ Route::post('/email/verification-notification', function(){
 
 
 //トップ画面(ユーザー画面)
-Route::get('/', [AppareluserController::class, 'user'])->name('apparel_top');
+Route::get('/', [AppareluserController::class, 'index'])->name('apparel.index');
 
 
 

@@ -100,8 +100,24 @@
 .product_card {
     border: 1px solid #ddd;
     padding: 10px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
 }
 
 .product_info {
+    flex: 4;
     text-align: center;
+}
+
+.product_image{
+    flex: 6;
+    overflow: hidden;
+}
+
+.product_image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }

@@ -33,6 +33,6 @@ class CreatApparelProductTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('apprel_product');
+        Schema::dropIfExists('apparel_product');
     }
 }

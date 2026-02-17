@@ -44,13 +44,7 @@
         </div>
     </header>
 
-    <div class="search_area">
-        <form action="" method="get">
-            @csrf
-            <input type="text" name="keyword" placeholder="キーワード検索">
-            <button type="submit">検索</button>
-        </form>
-    </div>
+    @include('searchbox')
 
     <div class="tab_area">
         <a class="tab active" data-tab="products">商品一覧 </a>
@@ -93,6 +87,7 @@
                         'light-blue' => '水色',
                         'blue' => 'あお',
                         'purple' => 'むらさき',
+                        'brown' => '茶色',
                         'black' => 'くろ',
                         'white' => 'しろ',
                         ];
@@ -123,6 +118,11 @@
             <div class="product_list">
                 @foreach($products as $product)
                 <div class="product_card">
+                    <div class="product_image">
+                        @if($product->images->isNotEmpty())
+                        <img src ="{{asset($product->images->first()->image_path)}}" alt="">
+                        @endif
+                    </div>
                     <div class="product_info">
                         <p>{{$product->name}}</p>
                         <p>{{$product->price}}円</p>
