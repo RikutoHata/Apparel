@@ -13,16 +13,18 @@ class CreatApparelProductTable extends Migration
      */
     public function up()
     {
-        Schema::create('apparel_product', function (Blueprint $table){
+        Schema::create('apparel_products', function (Blueprint $table){
             $table->id();
             $table->string('name');
             $table->integer('price');
             $table->string('size');
             $table->string('color');
-            $table->timestamps();
+            $table->string('image_path')->nullable();
+            $table->text('description')->nullable();
             $table->foreignId('category_id')
                   ->constrained('apparel_categories')
                   ->onDelete('cascade');
+            $table->timestamps();
          });
     }
 
@@ -33,6 +35,6 @@ class CreatApparelProductTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('apparel_product');
+        Schema::dropIfExists('apparel_products');
     }
 }

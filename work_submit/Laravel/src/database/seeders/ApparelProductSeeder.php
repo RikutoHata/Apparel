@@ -26,14 +26,10 @@ class ApparelProductSeeder extends Seeder
                 'price' => rand(500, 30000),
                 'size' => $sizes[array_rand($sizes)],
                 'color' => $colors[array_rand($colors)],
+                'image_path' => 'img/apparel/apparel_' . rand(1, 3) . '.jpg',
                 'category_id' => $categories->random()->id,
             ]);
-            for ($j = 1; $j <= rand(1, 3); $j++) {
-                ApparelImage::create([
-                    'product_id' => $product->id,
-                    'image_path' => 'img/apparel/apparel_' . rand(1, 3) . '.jpg',
-                ]);
-            }
+            
         }
     }
 }

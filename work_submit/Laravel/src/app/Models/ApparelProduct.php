@@ -9,25 +9,22 @@ use Illuminate\Http\Request;
 class ApparelProduct extends Model
 {
     use HasFactory;
-    protected $table = 'apparel_product';
     protected $fillable = [
         'name',
         'price',
         'size',
         'color',
+        'image_path',
         'description',
+        'category_id',
 
     ];
 
     public function category()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(ApparelCategory::class);
     }
 
-    public function images()
-    {
-        return $this->hasMany(ApparelImage::class, 'product_id');
-    }
 
     public function scopeFilter($query, Request $request)
     {

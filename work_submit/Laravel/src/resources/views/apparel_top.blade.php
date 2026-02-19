@@ -119,8 +119,8 @@
                 @foreach($products as $product)
                 <div class="product_card">
                     <div class="product_image">
-                        @if($product->images->isNotEmpty())
-                        <img src ="{{asset($product->images->first()->image_path)}}" alt="">
+                        @if($product->image_path)
+                        <img src ="{{asset($product->image_path)}}" alt="">
                         @endif
                     </div>
                     <div class="product_info">
@@ -139,7 +139,7 @@
         <div id="categories" class="content">
             <div class="triple_div_parent">
                 <div class="triple_div_child">
-                    <a class="product_link" href="">
+                    <a class="product_link" href="{{route('category',1) }}">
                         <div class="apparel_product_upper">
                             <div class="image_space"></div>
                             <img src="" class="product_img">
@@ -153,7 +153,7 @@
                     </a>
                 </div>
                 <div class="triple_div_child">
-                    <a class="product_link" href="">
+                    <a class="product_link" href="{{route('category',2) }}">
                         <div class="apparel_product_upper">
                             <div class="image_space"></div>
                             <img src="" class="product_img">
@@ -167,7 +167,7 @@
                     </a>
                 </div>
                 <div class="triple_div_child">
-                    <a class="product_link" href="">
+                    <a class="product_link" href="{{route('category',3) }}">
                         <div class="apparel_product_upper">
                             <div class="image_space"></div>
                             <img src="" class="product_img">

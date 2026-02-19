@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\AppareluserController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 
 /*
@@ -64,6 +66,9 @@ Route::post('/email/verification-notification', function(){
 
 //トップ画面(ユーザー画面)
 Route::get('/', [AppareluserController::class, 'index'])->name('apparel.index');
+
+//カテゴリ
+Route::get('/product/category{category}', [CategoryController::class, 'category'])->name('category');
 
 
 
