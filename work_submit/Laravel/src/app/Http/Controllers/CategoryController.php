@@ -13,6 +13,6 @@ class CategoryController extends Controller
         $isCategory = true;
         $products =ApparelProduct::where('category_id', $categoryId)->get();
         $category =ApparelCategory::findOrFail($categoryId);
-        return view('category', compact('category', 'products', 'isCategory'));
+        return view('apparel_category', compact('category', 'products', 'isCategory'));
     }
 }

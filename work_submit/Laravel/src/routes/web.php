@@ -68,7 +68,7 @@ Route::post('/email/verification-notification', function(){
 Route::get('/', [AppareluserController::class, 'index'])->name('apparel.index');
 
 //カテゴリ
-Route::get('/product/category{category}', [CategoryController::class, 'category'])->name('category');
+Route::get('/product/category/{category}', [CategoryController::class, 'category'])->name('category');
 
 
 

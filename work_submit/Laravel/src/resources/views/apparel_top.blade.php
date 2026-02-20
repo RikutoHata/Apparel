@@ -142,7 +142,7 @@
                     <a class="product_link" href="{{route('category',1) }}">
                         <div class="apparel_product_upper">
                             <div class="image_space"></div>
-                            <img src="" class="product_img">
+                            <img src="{{asset('img/apparel_category/ap_cate_2.jpg')}}" class="product_img">
                             <div class="image_space"></div>
                         </div>
                         <div class="apparel_product_bottom">
@@ -156,7 +156,7 @@
                     <a class="product_link" href="{{route('category',2) }}">
                         <div class="apparel_product_upper">
                             <div class="image_space"></div>
-                            <img src="" class="product_img">
+                            <img src="{{asset('img/apparel_category/ap_cate_1.jpg')}}" class="product_img">
                             <div class="image_space"></div>
                         </div>
                         <div class="apparel_product_bottom">
@@ -170,7 +170,7 @@
                     <a class="product_link" href="{{route('category',3) }}">
                         <div class="apparel_product_upper">
                             <div class="image_space"></div>
-                            <img src="" class="product_img">
+                            <img src="{{asset('img/apparel_category/ap_cate_3.jpg')}}" class="product_img">
                             <div class="image_space"></div>
                         </div>
                         <div class="apparel_product_bottom">
