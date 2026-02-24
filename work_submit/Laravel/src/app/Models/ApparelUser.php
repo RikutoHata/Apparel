@@ -20,5 +20,20 @@ class ApparelUser extends Authenticatable implements MustVerifyEmail
         'email_verified_at'
     ];
 
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function favoriteProducts()
+    {
+        return $this->belongsToMany(
+            ApparelProduct::class,
+            'favorites',
+            'user_id',
+            'product_id'
+        );
+    }
+
 }
 

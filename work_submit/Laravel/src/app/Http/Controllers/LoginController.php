@@ -28,7 +28,7 @@ class LoginController extends Controller
                     'email' => 'メール認証が完了していません。'
                 ]);
             }
-            return redirect()->route('apparel_top');
+            return redirect()->route('apparel.index');
         }
         return back()->withErrors([
             'email' => 'ログイン情報が正しくありません。'
@@ -40,6 +40,6 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('apparel_top');
+        return redirect()->route('apparel.index');
     }
 }

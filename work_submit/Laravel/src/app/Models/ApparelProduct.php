@@ -26,8 +26,12 @@ class ApparelProduct extends Model
     }
 
 
-    public function scopeFilter($query, Request $request)
+    public function scopeFilter($query, $request)
     {
+        if (!$request instanceof \Illuminate\Http\Request) {
+            return $query;
+        }
+
         if ($request->filled('sizes')) {
             $query->whereIn('size', $request->sizes);
         }
@@ -72,4 +76,19 @@ class ApparelProduct extends Model
         }
         return $query;
     }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class, 'product_id');
+    }
+
+    public function isFavorited()
+    {
+        if(!auth()->check()) {
+            return false;
+        }
+
+        return $this->favorites()->where('user_id' , auth()->id())->exists();
+    }
+
 }

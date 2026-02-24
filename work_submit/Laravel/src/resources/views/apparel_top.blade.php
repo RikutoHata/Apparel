@@ -3,7 +3,9 @@
 <head>
     <title>TOPページ</title>
     <link rel="stylesheet" href="{{asset('css/apparel_top.css')}}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body>
@@ -62,16 +64,16 @@
                 <form method="get" action="">
                     <div class="filter_group">
                         <p>サイズ</p>
-                            @php
-                            $sizes=['S', 'M', 'L', 'XL'];
-                            @endphp
+                        @php
+                        $sizes=['S', 'M', 'L', 'XL'];
+                        @endphp
 
-                            @foreach($sizes as $size)
-                            <label>
-                                <input type="checkbox" name="sizes[]" value="{{$size}}" {{in_array($size, request('sizes', [])) ? 'checked' : ''}}>
-                                {{$size}}
-                            </label>
-                            @endforeach
+                        @foreach($sizes as $size)
+                        <label>
+                            <input type="checkbox" name="sizes[]" value="{{$size}}" {{in_array($size, request('sizes', [])) ? 'checked' : ''}}>
+                            {{$size}}
+                        </label>
+                        @endforeach
                     </div>
 
                     <div class="filter_group">
@@ -115,16 +117,19 @@
                 </form>
             </div>
 
-            <div class="product_list">
+            <div class="products" class="content active">
                 @foreach($products as $product)
                 <div class="product_card">
                     <div class="product_image">
                         @if($product->image_path)
-                        <img src ="{{asset($product->image_path)}}" alt="">
+                        <img src="{{asset($product->image_path)}}" alt="">
                         @endif
                     </div>
                     <div class="product_info">
                         <p>{{$product->name}}</p>
+                        @auth
+                        <span class="material-symbol-outlined favorite-btn {{$product->isFavorited() ? 'fav_on' : 'fav_off'}}" data-id="{{$product -> id}}">favorite</span>
+                        @endauth
                         <p>{{$product->price}}円</p>
                         <p>サイズ:{{$product->size}}</p>
                         <p>カラー:{{$product->color}}</p>
@@ -134,8 +139,44 @@
             </div>
         </div>
         <div id="favorites" class="content">
-            お気に入りエリア
+            @auth
+
+            @if($favoriteProducts->isEmpty())
+            <p>お気に入り登録されている商品はありません。</p>
+            @else
+            <div class="products">
+                @foreach($favoriteProducts as $product)
+                <div class="product_card">
+                    <div class="product_image">
+                        @if($product->image_path)
+                        <img src="{{ asset($product->image_path) }}" alt="">
+                        @endif
+                    </div>
+                    <div class="product_info">
+                        <p>{{ $product->name }}</p>
+
+                        <span class="material-symbol-outlined favorite-btn 
+                                {{ $product->isFavorited() ? 'fav_on' : 'fav_off' }}"
+                            data-id="{{ $product->id }}">
+                            favorite
+                        </span>
+
+                        <p>{{ $product->price }}円</p>
+                        <p>サイズ:{{ $product->size }}</p>
+                        <p>カラー:{{ $product->color }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            @endif
+
+            @else
+            <p class="favorite-message">
+                お気に入り機能はログインすると利用することができます。
+            </p>
+            @endauth
         </div>
+
         <div id="categories" class="content">
             <div class="triple_div_parent">
                 <div class="triple_div_child">

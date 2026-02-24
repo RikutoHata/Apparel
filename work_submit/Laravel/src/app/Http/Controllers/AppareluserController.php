@@ -11,8 +11,16 @@ class AppareluserController extends Controller
 {
     public function index(Request $request)
     {
-
+        $query = ApparelProduct::filter($request);
+        if(auth()->check()) {
+            $query->with(['favorites' => function($q) {
+                $q->where('user_id', auth()->id());
+            }]);
+        }
         $products = ApparelProduct::filter($request)->get();
-        return view('apparel_top', compact('products'));
+        $favoriteProducts = auth()->check()
+        ?auth()->user()->favoriteProducts
+        :collect();
+        return view('apparel_top', compact('products', 'favoriteProducts'));
     }
 }

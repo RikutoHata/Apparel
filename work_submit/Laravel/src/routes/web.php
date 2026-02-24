@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AppareluserController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
@@ -69,6 +70,13 @@ Route::get('/', [AppareluserController::class, 'index'])->name('apparel.index');
 
 //カテゴリ
 Route::get('/product/category/{category}', [CategoryController::class, 'category'])->name('category');
+
+//お気に入り
+Route::middleware('auth')->group(function(){
+  Route::post('/favorite/{product}', [FavoriteController::class, 'add'])->name('favorites.add');
+  Route::delete('/favorite/{product}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+});
+
 
 
 
