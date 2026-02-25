@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\AppareluserController;
+use App\Http\Controllers\ApparelUserController;
+use App\Http\Controllers\ApparelProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FavoriteController;
 use Illuminate\Support\Facades\Route;
@@ -66,7 +67,7 @@ Route::post('/email/verification-notification', function(){
 
 
 //トップ画面(ユーザー画面)
-Route::get('/', [AppareluserController::class, 'index'])->name('apparel.index');
+Route::get('/', [ApparelProductController::class, 'index'])->name('apparel.index');
 
 //カテゴリ
 Route::get('/product/category/{category}', [CategoryController::class, 'category'])->name('category');
@@ -76,6 +77,9 @@ Route::middleware('auth')->group(function(){
   Route::post('/favorite/{product}', [FavoriteController::class, 'add'])->name('favorites.add');
   Route::delete('/favorite/{product}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
 });
+
+//商品詳細
+Route::get('/product/{product}', [ApparelProductController::class, 'detail'])->name('detail');
 
 
 

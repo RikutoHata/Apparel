@@ -25,6 +25,11 @@ class ApparelProduct extends Model
         return $this->belongsTo(ApparelCategory::class);
     }
 
+    public function variants()
+    {
+        return $this->hasMany(ApparelProductVariant::class);
+    }
+
 
     public function scopeFilter($query, $request)
     {
@@ -52,9 +57,9 @@ class ApparelProduct extends Model
                 'ピンク' => 'pink',
                 'オレンジ' => 'orange',
                 'きいろ' => 'yellow',
-                'きみどり' => 'yellow-green',
+                'きみどり' => 'yellowgreen',
                 'みどり' => 'green',
-                '水色' => 'light-blue',
+                '水色' => 'lightblue',
                 'あお' => 'blue',
                 'むらさき' => 'purple',
                 '茶色' => 'brown',
@@ -84,11 +89,10 @@ class ApparelProduct extends Model
 
     public function isFavorited()
     {
-        if(!auth()->check()) {
+        if (!auth()->check()) {
             return false;
         }
 
-        return $this->favorites()->where('user_id' , auth()->id())->exists();
+        return $this->favorites()->where('user_id', auth()->id())->exists();
     }
-
 }

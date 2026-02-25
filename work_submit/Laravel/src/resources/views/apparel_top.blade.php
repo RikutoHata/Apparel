@@ -122,17 +122,23 @@
                 <div class="product_card">
                     <div class="product_image">
                         @if($product->image_path)
-                        <img src="{{asset($product->image_path)}}" alt="">
+                        <a href="{{ route('detail', $product) }}">
+                            <img src="{{asset($product->image_path)}}" alt="{{$product->name }}">
+                        </a>
                         @endif
                     </div>
                     <div class="product_info">
                         <p>{{$product->name}}</p>
                         @auth
-                        <span class="material-symbol-outlined favorite-btn {{$product->isFavorited() ? 'fav_on' : 'fav_off'}}" data-id="{{$product -> id}}">favorite</span>
+                        <span class="material-symbol-outlined favorite-btn {{$product->favorites->isNotEmpty() ? 'fav_on' : 'fav_off'}}" data-id="{{$product -> id}}">favorite</span>
                         @endauth
-                        <p>{{$product->price}}円</p>
-                        <p>サイズ:{{$product->size}}</p>
-                        <p>カラー:{{$product->color}}</p>
+                        <p> {{ $product->variants->min('price') }}円〜</p>
+                        <p>サイズ:{{$product->variants->pluck('size')->unique()->implode(', ')}} </p>
+                        <div class="color_list">
+                            @foreach($product->variants->pluck('color')->unique() as $color)
+                                <span class="color_circle" style="background-color: {{$color}};" title="{{$color}}"></span>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
                 @endforeach
@@ -149,7 +155,7 @@
                 <div class="product_card">
                     <div class="product_image">
                         @if($product->image_path)
-                        <img src="{{ asset($product->image_path) }}" alt="">
+                        <img src="{{ asset($product->image_path) }}" alt="{{ route('detail', $product) }}">
                         @endif
                     </div>
                     <div class="product_info">

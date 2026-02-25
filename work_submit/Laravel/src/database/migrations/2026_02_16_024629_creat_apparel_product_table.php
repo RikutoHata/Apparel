@@ -16,9 +16,6 @@ class CreatApparelProductTable extends Migration
         Schema::create('apparel_products', function (Blueprint $table){
             $table->id();
             $table->string('name');
-            $table->integer('price');
-            $table->string('size');
-            $table->string('color');
             $table->string('image_path')->nullable();
             $table->text('description')->nullable();
             $table->foreignId('category_id')

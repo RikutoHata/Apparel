@@ -100,7 +100,7 @@
 
 .product_card {
     border: 1px solid #ddd;
-    padding: 10px;
+    padding: 25px;
     height: 300px;
     display: flex;
     flex-direction: column;
@@ -109,6 +109,7 @@
 .product_info {
     flex: 4;
     text-align: center;
+    min-height: 180px;
 }
 
 .product_image{
@@ -121,6 +122,19 @@
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.color_list {
+    margin-top: 8px;
+}
+
+.color_circle {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    margin: 3px;
+    border: 1px solid #ccc;
 }
 
 .triple_div_parent{
