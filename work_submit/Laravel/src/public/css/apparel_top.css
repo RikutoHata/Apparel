@@ -52,6 +52,10 @@
     padding: 10px;
 }
 
+.tab_content{
+    padding-top: 20px;
+}
+
 .tab_area{
     display: flex;
     justify-content: space-around;
@@ -100,7 +104,7 @@
 
 .product_card {
     border: 1px solid #ddd;
-    padding: 25px;
+    padding: 40px;
     height: 300px;
     display: flex;
     flex-direction: column;
@@ -114,7 +118,7 @@
 
 .product_image{
     flex: 6;
-    overflow: hidden;
+    
 }
 
 .product_image img{
@@ -124,18 +128,27 @@
     display: block;
 }
 
+.color_row{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
 .color_list {
-    margin-top: 8px;
+    display: flex;
+    gap: 8px;
 }
 
 .color_circle {
-    display: inline-block;
     width: 18px;
     height: 18px;
     border-radius: 50%;
     margin: 3px;
     border: 1px solid #ccc;
 }
+
+
 
 .triple_div_parent{
     width: 90%;

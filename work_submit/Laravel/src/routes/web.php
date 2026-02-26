@@ -80,6 +80,8 @@ Route::middleware('auth')->group(function(){
 
 //商品詳細
 Route::get('/product/{product}', [ApparelProductController::class, 'detail'])->name('detail');
+//トップページに戻る
+Route::get('/top/back', [ApparelProductController::class, 'topback'])->name('top.back');
 
 
 

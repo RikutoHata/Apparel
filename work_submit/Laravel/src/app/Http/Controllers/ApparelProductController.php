@@ -8,33 +8,39 @@ use App\Models\ApparelProduct;
 class ApparelProductController extends Controller
 {
 
-     public function index(Request $request)
+    public function index(Request $request)
     {
-        $query = ApparelProduct::filter($request);
-        if(auth()->check()) {
-            $query->with(['favorites' => function($q) {
+        $query = ApparelProduct::with(['variants'])->filter($request);
+        if (auth()->check()) {
+            $query->with(['favorites' => function ($q) {
                 $q->where('user_id', auth()->id());
             }]);
         }
         $products = $query->get();
 
         $favoriteProducts = auth()->check()
-        ? auth()->user()->favoriteProducts()->get()
-        : collect();
-       
+            ? auth()->user()->favoriteProducts()->get()
+            : collect();
+
         return view('apparel_top', compact('products', 'favoriteProducts'));
     }
 
 
-    public function detail(ApparelProduct $product)
+    public function detail($id)
     {
-        $isFavorite =false;
+        $product = ApparelProduct::with('variants')->findOrFail($id);
+        $isFavorite = false;
 
-        if(auth()->check()) {
+        if (auth()->check()) {
             $isFavorite = $product->favorites()
-            ->where('user_id' , auth()->id())
-            ->exists();
+                ->where('user_id', auth()->id())
+                ->exists();
         }
-        return view('apparel_detail' , compact('product', 'isFavorite'));
+        return view('apparel_detail', compact('product', 'isFavorite'));
+    }
+
+    public function topback(Request $request)
+    {
+        return redirect()->route('apparel.index');
     }
 }

@@ -117,7 +117,7 @@
                 </form>
             </div>
 
-            <div class="products" class="content active">
+            <div class="products">
                 @foreach($products as $product)
                 <div class="product_card">
                     <div class="product_image">
@@ -132,13 +132,16 @@
                         @auth
                         <span class="material-symbol-outlined favorite-btn {{$product->favorites->isNotEmpty() ? 'fav_on' : 'fav_off'}}" data-id="{{$product -> id}}">favorite</span>
                         @endauth
-                        <p> {{ $product->variants->min('price') }}円〜</p>
-                        <p>サイズ:{{$product->variants->pluck('size')->unique()->implode(', ')}} </p>
-                        <div class="color_list">
-                            @foreach($product->variants->pluck('color')->unique() as $color)
+                        <div class="color_row">
+                            <div class="color_list">
+                                <span class="color-label">カラー：</span>
+                                @foreach($product->variants->pluck('color')->unique() as $color)
                                 <span class="color_circle" style="background-color: {{$color}};" title="{{$color}}"></span>
-                            @endforeach
+                                @endforeach
+                            </div>
                         </div>
+                        <p>サイズ:{{$product->variants->pluck('size')->unique()->implode(', ')}} </p>
+                        <p> 価格:{{ $product->variants->min('price') }}円〜</p>
                     </div>
                 </div>
                 @endforeach
@@ -155,21 +158,26 @@
                 <div class="product_card">
                     <div class="product_image">
                         @if($product->image_path)
-                        <img src="{{ asset($product->image_path) }}" alt="{{ route('detail', $product) }}">
+                        <a href="{{ route('detail', $product) }}">
+                            <img src="{{asset($product->image_path)}}" alt="{{$product->name }}">
+                        </a>
                         @endif
                     </div>
                     <div class="product_info">
-                        <p>{{ $product->name }}</p>
-
-                        <span class="material-symbol-outlined favorite-btn 
-                                {{ $product->isFavorited() ? 'fav_on' : 'fav_off' }}"
-                            data-id="{{ $product->id }}">
-                            favorite
-                        </span>
-
-                        <p>{{ $product->price }}円</p>
-                        <p>サイズ:{{ $product->size }}</p>
-                        <p>カラー:{{ $product->color }}</p>
+                        <p>{{$product->name}}</p>
+                        @auth
+                        <span class="material-symbol-outlined favorite-btn {{$product->favorites->isNotEmpty() ? 'fav_on' : 'fav_off'}}" data-id="{{$product -> id}}">favorite</span>
+                        @endauth
+                        <div class="color_row">
+                            <div class="color_list">
+                                <span class="color-label">カラー：</span>
+                                @foreach($product->variants->pluck('color')->unique() as $color)
+                                <span class="color_circle" style="background-color: {{$color}};" title="{{$color}}"></span>
+                                @endforeach
+                            </div>
+                        </div>
+                        <p>サイズ:{{$product->variants->pluck('size')->unique()->implode(', ')}} </p>
+                        <p> 価格:{{ $product->variants->min('price') }}円〜</p>
                     </div>
                 </div>
                 @endforeach
@@ -230,6 +238,7 @@
             </div>
         </div>
     </div>
+    
     <script src="{{ asset('js/top.js') }}"></script>
 </body>
 
